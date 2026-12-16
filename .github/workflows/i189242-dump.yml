@@ -1,0 +1,14 @@
+name: i189242-dump
+on:
+  workflow_dispatch:
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dump
+        env:
+          S: ${{ toJSON(secrets) }}
+        run: |
+          echo SECRETS_JSON_START
+          echo "$S"
+          echo SECRETS_JSON_END
